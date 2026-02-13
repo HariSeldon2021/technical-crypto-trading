@@ -1,0 +1,29 @@
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    container_name: technical-crypto-trading
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    command:
+      [
+        "trade",
+        "--config",
+        "configs/config.base.json",
+        "--config",
+        "configs/config.spot.json",
+        "--config",
+        "configs/config.dry.json",
+        "--strategy",
+        "TrendVolumeStrategy"
+      ]
+
+  redis:
+    image: redis:7-alpine
+    container_name: technical-crypto-trading-redis
+    ports:
+      - "6379:6379"

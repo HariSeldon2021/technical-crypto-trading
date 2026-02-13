@@ -1,0 +1,50 @@
+[project]
+name = "technical-crypto-trading"
+version = "0.1.0"
+description = "Freqtrade-first crypto quant trading stack for Binance spot and futures"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=1.4.4",
+    "freqtrade>=2026.1",
+    "pandas>=2.3.3",
+    "plotly>=6.5.2",
+    "pyarrow>=23.0.0",
+    "pydantic>=2.12.5",
+    "pyyaml>=6.0.3",
+]
+
+[project.scripts]
+"technical-crypto-trading" = "technical_crypto_trading.cli.task:main"
+task = "technical_crypto_trading.cli.task:main"
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pytest>=9.0.2",
+    "ruff>=0.15.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+strict_optional = true
+check_untyped_defs = true
+no_implicit_optional = true
+ignore_missing_imports = true
